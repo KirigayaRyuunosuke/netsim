@@ -1,0 +1,46 @@
+{
+  "network_name": "Test",
+  "devices": [
+    {
+      "name": "sw1",
+      "type": "switch",
+      "mac": "00:11:22:33:44:01",
+      "mac_aging_sec": 300,
+      "ports": [
+        { "id": 1, "mode": "access", "vlan": 10 },
+        { "id": 2, "mode": "access", "vlan": 10 },
+        { "id": 3, "mode": "access", "vlan": 10 },
+        { "id": 4, "mode": "trunk",  "allowed_vlans": [10, 20] }
+      ]
+    },
+    {
+      "name": "pc1",
+      "type": "host",
+      "mac": "aa:bb:cc:dd:ee:01",
+      "use_dhcp": true
+    },
+    {
+      "name": "pc2",
+      "type": "host",
+      "mac": "aa:bb:cc:dd:ee:02",
+      "use_dhcp": false,
+      "ip": "192.168.10.20",
+      "netmask": "255.255.255.0"
+    },
+    {
+      "name": "dhcp1",
+      "type": "dhcp_server",
+      "mac": "aa:bb:cc:dd:ee:fe",
+      "ip": "192.168.10.1",
+      "netmask": "255.255.255.0",
+      "pool_start": "192.168.10.100",
+      "pool_end": "192.168.10.150",
+      "lease_time_sec": 3600
+    }
+  ],
+  "links": [
+    { "from": { "device": "pc1",   "port": 0 }, "to": { "device": "sw1", "port": 1 } },
+    { "from": { "device": "pc2",   "port": 0 }, "to": { "device": "sw1", "port": 2 } },
+    { "from": { "device": "dhcp1", "port": 0 }, "to": { "device": "sw1", "port": 3 } }
+  ]
+}
