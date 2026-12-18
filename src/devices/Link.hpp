@@ -1,6 +1,6 @@
 #pragma once
 
-#include "devices/Device.hpp"
+#include "Device.hpp"
 
 namespace net::devices {
 

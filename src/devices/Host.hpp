@@ -1,7 +1,7 @@
 #pragma once
 
-#include "core/EthernetHeader.hpp"
-#include "devices/Device.hpp"
+#include "../core/EthernetHeader.hpp"
+#include "Device.hpp"
 
 #include <cstdint>
 #include <vector>

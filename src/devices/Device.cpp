@@ -1,4 +1,4 @@
-#include "devices/Device.hpp"
+#include "Device.hpp"
 
 #include <stdexcept>
 #include <utility>

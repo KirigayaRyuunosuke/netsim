@@ -21,6 +21,8 @@ add_executable(netsim
     src/core/EthernetFrame.cpp
     src/devices/Device.cpp
     src/io/JsonTopologyLoader.cpp
+    src/devices/Host.cpp
+    src/devices/Switch.cpp
 )
 
 target_include_directories(netsim PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/src)

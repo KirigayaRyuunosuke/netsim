@@ -1,5 +1,5 @@
-#include "devices/Host.hpp"
-#include "core/EthernetFrame.hpp"
+#include "Host.hpp"
+#include "../core/EthernetFrame.hpp"
 
 #include <iostream>
 #include <stdexcept>

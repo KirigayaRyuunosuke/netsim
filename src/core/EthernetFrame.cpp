@@ -65,17 +65,17 @@ namespace net::core {
         std::vector<std::uint8_t> payload(payloadSpan.begin(), payloadSpan.end());
 
         return EthernetFrame(std::move(header), std::move(payload));
-                                               }
+    }
 
-                                               std::uint32_t EthernetFrame::calculateCrc32(std::span<const std::uint8_t> data) {
-                                                   std::uint32_t crc = 0xFFFFFFFFU;
-                                                   for (std::uint8_t byte : data) {
-                                                       crc ^= byte;
-                                                       for (int i = 0; i < 8; ++i) {
-                                                           crc = (crc & 1U) ? ((crc >> 1) ^ 0xEDB88320U) : (crc >> 1);
-                                                       }
-                                                   }
-                                                   return crc ^ 0xFFFFFFFFU;
-                                               }
+    std::uint32_t EthernetFrame::calculateCrc32(std::span<const std::uint8_t> data) {
+        std::uint32_t crc = 0xFFFFFFFFU;
+        for (std::uint8_t byte : data) {
+            crc ^= byte;
+            for (int i = 0; i < 8; ++i) {
+                crc = (crc & 1U) ? ((crc >> 1) ^ 0xEDB88320U) : (crc >> 1);
+            }
+        }
+        return crc ^ 0xFFFFFFFFU;
+    }
 
 } // namespace net::core

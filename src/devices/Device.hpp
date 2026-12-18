@@ -1,6 +1,6 @@
 #pragma once
 
-#include "core/MacAddress.hpp"
+#include "../core/MacAddress.hpp"
 
 #include <cstdint>
 #include <string>
