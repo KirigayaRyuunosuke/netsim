@@ -1,6 +1,7 @@
 #pragma once
 
 #include <array>
+#include <compare>
 #include <cstdint>
 #include <string>
 
@@ -22,7 +23,7 @@ namespace net::core {
         bool isMulticast() const;
         std::string toString() const;
 
-        bool operator==(const MacAddress& other) const = default;
+        auto operator<=>(const MacAddress& other) const = default;
     };
 
 } // namespace net::core
