@@ -23,6 +23,8 @@ add_executable(netsim
     src/io/JsonTopologyLoader.cpp
     src/devices/Host.cpp
     src/devices/Switch.cpp
+    src/core/IpAddress.cpp
+    src/protocols/ArpPacket.cpp
 )
 
 target_include_directories(netsim PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/src)
